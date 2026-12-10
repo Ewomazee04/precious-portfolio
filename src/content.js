@@ -7,15 +7,20 @@ export const profile = {
   role: "Web Developer",
   tagline: "I design and build websites that feel as good as they look.",
   intro:
-    "Front-end developer and designer working in React, Python and Three.js. I take a brand from a blank page to a live shop that people actually buy from.",
-  // TODO: Precious to confirm or rewrite in her own words.
+    "Hi, I'm Precious. I build websites in React, Python and Three.js, and I have strong opinions about colour (black and burgundy, always).",
+  // Drafted for Precious; she should make every line sound like her.
   about: [
-    "I care about the whole journey: how a brand looks, how a page moves, and how quickly someone can find what they came for and check out.",
-    "My flagship project is Silverline Atelier, a live fashion store I designed and built on the front end, from the logo and stationery to every screen customers and the shop owner use.",
-    "I work in React and Next.js on the front end, Python for scripting and back-end work, and Three.js when a page deserves a little depth.",
+    "I'm a web developer in Lagos who designs and codes, so the logo, the layout and the last line of CSS all come from the same head. If a page doesn't feel right on a phone, I'm not done.",
+    "Silverline Atelier is my favourite proof: a live fashion store where I did the brand, the stationery and every screen customers and the owner touch.",
+    "I'm also a Public Health student at Brigham Young University–Idaho through BYU Pathway Worldwide. Turns out caring about people's wellbeing and caring about their user experience aren't that different.",
   ],
-  location: "Nigeria", // TODO: confirm city
-  email: "hello@example.com", // TODO: Precious's email
+  facts: [
+    { label: "Faith", text: "God first. Church is my favourite place to be on a Sunday, and most other days too." },
+    { label: "Soundtrack", text: "Music is always on while I code. Ask me for a playlist; I have one for every mood." },
+    { label: "Palette", text: "Black and burgundy. You may have noticed. This website is not a coincidence." },
+  ],
+  location: "Lagos, Nigeria",
+  email: "preciousimogu09@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/" }, // TODO: her GitHub profile
     { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: her LinkedIn

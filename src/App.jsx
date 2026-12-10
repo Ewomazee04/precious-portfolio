@@ -158,6 +158,17 @@ function About() {
           {profile.about.map((p) => <p key={p}>{p}</p>)}
         </div>
       </div>
+      <div className="wrap offclock">
+        <p className="eyebrow reveal">Off the clock</p>
+        <div className="offclock__grid">
+          {profile.facts.map((f, i) => (
+            <div className="fact reveal" key={f.label} style={{ "--d": `${i * 90}ms` }}>
+              <span className="fact__label">{f.label}</span>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="wrap process">
         {process.map((s, i) => (
           <div className="process__step reveal" key={s.n} style={{ "--d": `${i * 90}ms` }}>
