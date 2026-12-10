@@ -87,11 +87,11 @@ export const skills = [
   },
   {
     group: "3D & motion",
-    items: ["Three.js", "WebGL shaders", "Scroll & hover animation", "Performance tuning"],
+    items: ["Three.js", "Scroll & hover animation"],
   },
   {
     group: "Design & tools",
-    items: ["Brand identity", "UI design", "Figma", "Git & GitHub", "Netlify", "Vite"],
+    items: ["Brand identity", "UI design", "Git & GitHub", "Netlify", "Vite"],
   },
 ];
 
