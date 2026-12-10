@@ -269,11 +269,13 @@ function Contact() {
         <h2>Have a project in mind?</h2>
         <p>I'm open to freelance work and full-time roles. Tell me what you're building.</p>
         <a className="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        {profile.links.some((l) => l.href) && (
         <div className="contact__links">
-          {profile.links.map((l) => (
+          {profile.links.filter((l) => l.href).map((l) => (
             <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
           ))}
         </div>
+        )}
       </div>
       <footer className="wrap footer">
         <span>© {new Date().getFullYear()} {profile.name}</span>

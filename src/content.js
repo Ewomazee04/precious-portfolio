@@ -26,8 +26,8 @@ export const profile = {
   location: "Lagos, Nigeria",
   email: "preciousimogu09@gmail.com",
   links: [
-    { label: "GitHub", href: "https://github.com/" }, // TODO: her GitHub profile
-    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: her LinkedIn
+    { label: "GitHub", href: "" }, // TODO: her GitHub profile URL (hidden while empty)
+    { label: "LinkedIn", href: "" }, // TODO: her LinkedIn URL (hidden while empty)
   ],
   available: true,
 };
@@ -41,7 +41,7 @@ export const featured = {
   summary:
     "A fashion boutique's complete online home: brand identity, storefront, checkout and the owner's back office, live at silverlineatelier.com.",
   role: "Design and front-end development",
-  credit: "Back end built in collaboration with Randalf Osabuohien.",
+  credit: "Design and front end by me; back end built in collaboration with a back-end engineer.",
   stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "Netlify"],
   challenge:
     "Silverline needed more than a template shop. The owner wanted a brand that felt like an atelier, a store that works well on a phone over a slow connection, and a back office she could run herself without a developer.",
@@ -99,5 +99,5 @@ export const process = [
   { n: "01", title: "Listen", text: "Who buys, on what phone, and what the owner needs to do every day." },
   { n: "02", title: "Design", text: "Brand and screens together, so the site looks like the business it serves." },
   { n: "03", title: "Build", text: "Clean React components, fast images and pages that work on slow networks." },
-  { n: "04", title: "Hand over", text: "A site the owner can run herself, with someone to call when she wants more." },
+  { n: "04", title: "Hand over", text: "A site the owner can run on their own, with someone to call when they want more." },
 ];
