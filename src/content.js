@@ -27,7 +27,7 @@ export const profile = {
   email: "preciousimogu09@gmail.com",
   links: [
     { label: "GitHub", href: "" }, // TODO: her GitHub profile URL (hidden while empty)
-    { label: "LinkedIn", href: "" }, // TODO: her LinkedIn URL (hidden while empty)
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/pimogu" },
   ],
   available: true,
 };
