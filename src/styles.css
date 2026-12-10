@@ -282,3 +282,17 @@ body { background: #070102; }
   .peel, .hero__parallax, .hero-scene { transform: none !important; opacity: 1 !important; border-radius: 0 !important; }
   .reveal { filter: none; }
 }
+
+/* portrait, tuned for the cut-out */
+.portrait { width: min(380px, 86%); aspect-ratio: 4 / 5; margin-top: 56px; }
+.portrait__ring { inset: 14% 4% 0; border-radius: 220px 220px 28px 28px; background: radial-gradient(circle at 50% 28%, #a3243b, #3a0d18 55%, #0d0306 100%); overflow: hidden; }
+.portrait__ring::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 20%, rgba(255, 220, 225, 0.25), transparent 45%); }
+.portrait img {
+  height: 100%; width: 100%; object-fit: contain; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  transition: transform 0.8s var(--ease);
+}
+.portrait:hover img { transform: translateY(-6px) scale(1.02); }
+.portrait__ring { transition: transform 0.8s var(--ease); }
+.portrait:hover .portrait__ring { transform: scale(1.03); }
+@media (max-width: 900px) { .portrait { margin-inline: auto; } }

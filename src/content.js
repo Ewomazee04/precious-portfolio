@@ -22,7 +22,7 @@ export const profile = {
     { label: "Drive", text: "Goal-driven to the core. I write the plan, then I work the plan." },
     { label: "Palette", text: "Black and burgundy. You may have noticed. This website is not a coincidence." },
   ],
-  photo: null, // set to "/precious.png" once the cut-out photo is ready
+  photo: "/precious.png",
   location: "Lagos, Nigeria",
   email: "preciousimogu09@gmail.com",
   links: [
