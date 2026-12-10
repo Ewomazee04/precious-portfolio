@@ -11,14 +11,18 @@ export const profile = {
   // Drafted for Precious; she should make every line sound like her.
   about: [
     "I'm a web developer in Lagos who designs and codes, so the logo, the layout and the last line of CSS all come from the same head. If a page doesn't feel right on a phone, I'm not done.",
-    "Silverline Atelier is my favourite proof: a live fashion store where I did the brand, the stationery and every screen customers and the owner touch.",
+    "I'm loving and caring with people and stubborn about details, which turns out to be a good mix for building things others use. Silverline Atelier is my favourite proof: a live fashion store where I did the brand, the stationery and every screen customers and the owner touch.",
     "I'm also a Public Health student at Brigham Young University–Idaho through BYU Pathway Worldwide. Turns out caring about people's wellbeing and caring about their user experience aren't that different.",
   ],
   facts: [
-    { label: "Faith", text: "God first. Church is my favourite place to be on a Sunday, and most other days too." },
-    { label: "Soundtrack", text: "Music is always on while I code. Ask me for a playlist; I have one for every mood." },
+    { label: "Faith", text: "God first. I serve in my ward's Primary, so yes, I can hold the attention of a room full of children, and I sing in the stake choir." },
+    { label: "Voice", text: "I sing. Think Adele ballads and the calmer side of Afrobeats. Music is always playing while I code." },
+    { label: "Water", text: "Give me a pool and I'm gone. Swimming is how I reset." },
+    { label: "Adventure", text: "New places, new food, new trails. If there's a story at the end, I'm in." },
+    { label: "Drive", text: "Goal-driven to the core. I write the plan, then I work the plan." },
     { label: "Palette", text: "Black and burgundy. You may have noticed. This website is not a coincidence." },
   ],
+  photo: null, // set to "/precious.png" once the cut-out photo is ready
   location: "Lagos, Nigeria",
   email: "preciousimogu09@gmail.com",
   links: [

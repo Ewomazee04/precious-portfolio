@@ -5,14 +5,9 @@ import { profile, featured, skills, process } from "./content.js";
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
+    // In and out: items replay their entrance every time they come back into view.
     const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        }),
+      (entries) => entries.forEach((e) => e.target.classList.toggle("in", e.isIntersecting)),
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     els.forEach((el) => io.observe(el));
@@ -20,24 +15,81 @@ function useReveal() {
   }, []);
 }
 
+const clamp = (v) => Math.min(1, Math.max(0, v));
+
+// One scroll loop drives everything: progress bar, hero parallax and the
+// section "peel" (each section lifts in from below and folds away above).
+function useScrollFx() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.documentElement;
+    const peels = [...document.querySelectorAll(".peel")];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const max = root.scrollHeight - vh;
+      root.style.setProperty("--progress", max > 0 ? window.scrollY / max : 0);
+      root.style.setProperty("--hero", clamp(window.scrollY / vh));
+      for (const el of peels) {
+        const r = el.getBoundingClientRect();
+        const enter = clamp((vh - r.top) / (vh * 0.55));
+        const leave = clamp((vh * 0.35 - r.bottom) / (vh * 0.35));
+        el.style.setProperty("--enter", enter.toFixed(3));
+        el.style.setProperty("--leave", leave.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+}
+
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [active, setActive] = useState("");
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // hide while scrolling down, come back the moment you scroll up
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 240);
+        last = y;
+      }
+      const ids = ["contact", "skills", "about", "work"];
+      const current = ids.find((id) => {
+        const el = document.getElementById(id);
+        return el && el.getBoundingClientRect().top < window.innerHeight * 0.4;
+      });
+      setActive(current || "");
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  const link = (id, label, extra = "") => (
+    <a href={`#${id}`} className={`${extra} ${active === id ? "is-active" : ""}`.trim()}>{label}</a>
+  );
   return (
-    <header className={`nav ${scrolled ? "nav--solid" : ""}`}>
+    <header className={`nav ${scrolled ? "nav--solid" : ""} ${hidden ? "nav--hidden" : ""}`}>
+      <span className="nav__progress" aria-hidden="true" />
       <a href="#top" className="nav__mark" aria-label="Back to top">
         P<em>i</em>
       </a>
       <nav>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact" className="nav__cta">Contact</a>
+        {link("work", "Work")}
+        {link("about", "About")}
+        {link("skills", "Skills")}
+        {link("contact", "Contact", "nav__cta")}
       </nav>
     </header>
   );
@@ -47,7 +99,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <Suspense fallback={<div className="hero-scene" />}><HeroScene /></Suspense>
-      <div className="hero__inner wrap">
+      <div className="hero__inner wrap hero__parallax">
         {profile.available && (
           <p className="pill">
             <span className="dot" /> Available for new projects
@@ -76,7 +128,7 @@ function Hero() {
 function Work() {
   const f = featured;
   return (
-    <section className="section work" id="work">
+    <section className="section work peel" id="work">
       <div className="wrap">
         <div className="section__head reveal">
           <p className="eyebrow">Selected work</p>
@@ -147,11 +199,17 @@ function Work() {
 
 function About() {
   return (
-    <section className="section about" id="about">
+    <section className="section about peel" id="about">
       <div className="wrap about__grid">
         <div className="reveal">
           <p className="eyebrow">About</p>
           <h2>Design and code, <em>in the same hands.</em></h2>
+          {profile.photo && (
+            <figure className="portrait">
+              <span className="portrait__ring" aria-hidden="true" />
+              <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+            </figure>
+          )}
         </div>
         <div className="about__text reveal">
           <p className="about__intro">{profile.intro}</p>
@@ -184,7 +242,7 @@ function About() {
 
 function Skills() {
   return (
-    <section className="section skills" id="skills">
+    <section className="section skills peel" id="skills">
       <div className="wrap">
         <div className="section__head reveal">
           <p className="eyebrow">Toolkit</p>
@@ -205,7 +263,7 @@ function Skills() {
 
 function Contact() {
   return (
-    <section className="section contact" id="contact">
+    <section className="section contact peel" id="contact">
       <div className="wrap contact__inner reveal">
         <p className="eyebrow">Contact</p>
         <h2>Have a project in mind?</h2>
@@ -227,6 +285,7 @@ function Contact() {
 
 export default function App() {
   useReveal();
+  useScrollFx();
   return (
     <>
       <Nav />
