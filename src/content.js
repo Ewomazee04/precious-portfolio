@@ -26,7 +26,7 @@ export const profile = {
   location: "Lagos, Nigeria",
   email: "preciousimogu09@gmail.com",
   links: [
-    { label: "GitHub", href: "" }, // TODO: her GitHub profile URL (hidden while empty)
+    { label: "GitHub", href: "https://github.com/Ewomazee04" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/pimogu" },
   ],
   available: true,
