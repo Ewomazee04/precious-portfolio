@@ -296,3 +296,14 @@ body { background: #070102; }
 .portrait__ring { transition: transform 0.8s var(--ease); }
 .portrait:hover .portrait__ring { transform: scale(1.03); }
 @media (max-width: 900px) { .portrait { margin-inline: auto; } }
+
+/* phones: keep the long email inside the screen, and leave room for the host badge */
+.contact__mail { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .contact__mail { font-size: clamp(20px, 6.3vw, 30px); }
+  .contact { padding-bottom: 96px; }
+}
+@media (max-width: 600px) {
+  .hero__role { font-size: 11px; letter-spacing: 0.08em; }
+  .hero__role span { margin-inline: 3px; }
+}
